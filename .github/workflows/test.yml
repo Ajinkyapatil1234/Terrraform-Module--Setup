@@ -1,4 +1,4 @@
-name: Test Self Hosted Runner
+name: Build Docker Image
 
 on: push
 
@@ -6,5 +6,8 @@ jobs:
   build:
     runs-on: self-hosted
     steps:
-      - name: Print message
-        run: echo "Hello from Ajinkya's private CI server"
+      - uses: actions/checkout@v4
+
+      - name: Build Docker Image
+        run: docker build -t ajinkya-test-image .
+
